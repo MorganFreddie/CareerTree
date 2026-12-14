@@ -3,60 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <title>生涯树 CareerTree · 大学生职业探索</title>
 <link rel="stylesheet" href="plan.css">
 </head>
 <body>
 <header>
 <div class="width bar">
-<a class="brand" href="#intro"><svg width="38" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M20 38V24C4 26 1 12 1 8c14-1 18 4 19 12C20 9 27 2 39 2c0 15-7 21-16 22v14" fill="#227a52"/><path d="M21 28Q14 17 8 14M22 22Q29 13 33 9" stroke="#f8f8f0" stroke-width="1.6"/><circle cx="14" cy="4" r="3" fill="#e99c36"/></svg>生涯树 <span>CareerTree</span></a>
-<nav><a href="#intro">大学生版</a><a href="#paths">探索任务</a><a href="#log">我的行动</a><a href="#pilot">试点计划</a></nav>
-<button class="outline" onclick="window.print()">打印计划 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
-</div>
+<a class="brand" href="#home"><svg width="38" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M20 38V24C4 26 1 12 1 8c14-1 18 4 19 12C20 9 27 2 39 2c0 15-7 21-16 22v14" fill="#227a52"/><path d="M21 28Q14 17 8 14M22 22Q29 13 33 9" stroke="#f8f8f0" stroke-width="1.6"/><circle cx="14" cy="4" r="3" fill="#e99c36"/></svg>生涯树 <span>CareerTree</span></a>
+<nav><a href="#home">岗位探索</a><a href="#paths">方向体验</a><a href="#stats">数据与来源</a><a href="#log">我的行动</a></nav>
+<button class="outline" id="feedback">试用反馈 ↗</button></div>
 </header>
-<main id="intro">
-<div class="width">
+<main class="width">
+<section id="home">
 <section class="hero">
-<div class="eyebrow"><i></i>大学生职业探索　/　V0.2</div>
+<div class="eyebrow"><i></i>大学生职业探索　/　V1.0 试用版</div>
 <h1>第一份实习，<br>从哪里开始？</h1>
-<p>选一个校园里的真实难题，试做一项岗位任务。<br>用亲手做过的事，判断自己愿不愿意继续。</p>
-<div class="actions"><a class="green" href="#paths">找个任务试试 <span>↗</span></a><a href="#log">我的行动 <span>↓</span></a></div>
+<p>读一份真实的岗位说明，试做一项工作。<br>用自己的体验，判断下一步想往哪里走。</p>
+<div class="actions"><a class="green" href="#jobs">探索岗位 <span>↓</span></a><a href="#paths">还没方向？试一试 <span>↗</span></a></div>
 </section>
+<section id="jobs">
+<div class="heading"><div><div class="eyebrow">岗位样本库　/　2026.12.14 整理</div><h2>哪些工作值得试一试？</h2></div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" placeholder="搜索岗位、城市、企业或技能" aria-label="搜索岗位、城市、企业或技能"></label></div>
+<div class="filters" id="filters"></div>
+<div class="toolbar"><p id="count" aria-live="polite"></p><button id="reset">清空筛选</button><button id="compare" class="green" disabled>岗位对比</button></div>
+<div id="selected"></div>
+<p class="fine">历史公告样本，含已下线岗位，仅供学习。点击卡片查看原文、练习和核实要点。<a href="#stats">分类口径与来源 ↗</a></p>
+<div id="results"></div>
+</section></section>
 <section id="paths">
-<div class="heading"><div><div class="eyebrow">01　/　选一个当下的困惑</div><h2>你现在卡在哪一步？</h2></div>
+<div class="heading"><div><div class="eyebrow">选一个当下的困惑</div><h2>你现在卡在哪一步？</h2></div>
 <div class="tabs" role="group" aria-label="选择当前困惑"><button data-stage="0">还没方向</button><button data-stage="1">在选实习</button><button data-stage="2">面临去向选择</button></div></div>
 <div id="example"></div>
 <p class="note">不限制专业和年级。练习采用虚构材料，不会给出职业匹配分或替你决定去向。</p>
 </section>
 <section id="log">
-<div class="heading"><div><div class="eyebrow">02　/　我的行动</div><h2>这周，去验证一个想法</h2></div><button class="outline" id="download">导出记录 ↓</button></div>
+<div class="heading"><div><div class="eyebrow">我的行动</div><h2>这周，去验证一个想法</h2></div><button class="outline" id="download">导出记录 ↓</button></div>
 <div id="records" aria-live="polite"></div>
-<p class="note" id="privacy">确认保存的记录仅保存在当前浏览器，可单条删除。请勿填写姓名、学号或他人的隐私信息。打印项目计划不包含个人记录。</p>
+<p class="note" id="privacy">确认保存的记录仅保存在当前浏览器，可单条删除。请勿填写姓名、学号或他人的隐私信息。导出为文本仅供留档，换设备无法自动同步。</p>
 </section>
-<section id="road">
-<div class="heading"><div><div class="eyebrow">03　/　大学生版开发路线</div><h2>先验证一次真实的职业探索</h2></div><p>建议周期 6 周，待试点团队确认</p></div>
-<div class="timeline">
-<article><small>当前　·　V0.2 原型</small><h3>找准第一次选择</h3><p>优先服务准备首次实习、还在比较方向的学生。允许从兴趣、工作内容或毕业去向进入。</p><b>先看什么</b><p>学生是否能独立选出一项任务，并说清自己想验证的猜想？</p></article>
-<article><small>第 1–2 周　·　访谈</small><h3>核对任务真实性</h3><p>访谈在校生和从业者，比较模拟任务与岗位中的真实工作，重点记录重复、枯燥和困难的部分。</p><b>验收方式</b><p>每项任务都有示例产出、评价标准和一位相关从业者的核对记录。</p></article>
-<article><small>第 3–4 周　·　迭代</small><h3>比较两次体验</h3><p>补充理工、教育和公共服务等方向。让学生围绕同一问题试两种做法，比较过程和作品。</p><b>验收方式</b><p>学生可以回看两次尝试，指出最愿意重复的动作和不愿接受的代价。</p></article>
-<article><small>第 5–6 周　·　试点</small><h3>跟进七天行动</h3><p>邀请学生给自己的下一步设限，在一周内访谈一位学长、完成一个作品或核对一份岗位描述。</p><b>验收方式</b><p>回访实际行动，区分没兴趣、缺资源、没时间和任务不清晰，按原因调整产品。</p></article>
-</div>
+
+<section id="stats">
+<div class="eyebrow">数据与来源　/　2026.12.14 整理</div><h2>读懂岗位背后的数据</h2>
+<div class="panel"><h3>城镇单位就业人员年平均工资</h3>
+<p>国家统计局 · 全国分行业 · 元 / 年　<a href="https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260515_1963707.html" target="_blank" rel="noopener">查看表 2 和表 5 ↗</a></p>
+<div id="chartControls"><label>行业<select id="industry"></select></label><label>年份<select id="year"><option>2025</option><option>2024</option></select></label></div>
+<div id="chart" aria-live="polite"></div>
+<p class="fine">2026 年 5 月 15 日发布。选取两表共同列出的 18 个行业。统计范围包括有经验的在职员工，不能当作实习薪资、毕业生起薪或个人收入预测。非私营单位还包括机关事业单位、外商投资企业等，不能直接等同于国企。</p></div>
+<div class="panel"><h3>用样本回答问题</h3>
+<p>在岗位库筛选后，到这里查看样本构成。每个公告计一次，合并招聘公告也只算一次。</p>
+<div id="summary"></div>
+<p class="fine">样本由人工选取，偏向技术、运营和工程领域。样本内的数量无法代表真实市场份额、录用率或需求趋势。</p><a href="#jobs">返回岗位库调整条件 →</a></div>
+<div class="panel sources"><h3>信息从哪来，怎么核对？</h3>
+<p><b>岗位与能力</b>　<a href="https://www.ncss.cn/" target="_blank" rel="noopener">国家大学生就业服务平台 ↗</a> 收录企业、高校及其他招聘平台的信息。每份样本提供详情页，页面可能需要登录或已撤下。遇到失效链接，在平台按企业全称与岗位重新查询，投递前以当期招聘公告为准。实习按标题或正文归类，汇总公告和用工标签分歧在详情内注明。练习与自检由生涯树设计，不能用作企业考题或录用标准。</p>
+<p><b>企业性质</b>　以招聘页性质和公告正文为依据，用<a href="https://wap.sasac.gov.cn/n2588045/n27271785/n27271792/c14159097/content.html" target="_blank" rel="noopener">国务院国资委央企名录 ↗</a> 辅助核对集团。央企体系含集团下属单位，签约主体需另查。地方国企按省市归属整理，未披露的信息标为待核。更多国企信息可查<a href="https://www.iguopin.com/" target="_blank" rel="noopener">国聘 ↗</a>。</p>
+<p><b>业务与规模</b>　互联网仅包含平台标为互联网或电子商务的样本，计算机软件等其他行业归入非互联网。大、中、小厂是本站按平台人数划分的筛选标签，分别为 1000 人及以上、100 至 999 人、1 至 99 人。人数可能仅指发布单位，与集团总人数不同。正式统计另见<a href="https://www.stats.gov.cn/xxgk/tjbz/gjtjbz/202008/t20200811_1782335.html" target="_blank" rel="noopener">国家统计局企业划型办法 ↗</a>。</p></div>
 </section>
-<section id="pilot">
-<div class="heading"><div><div class="eyebrow">04　/　试点计划</div><h2>七天后，学生做了什么？</h2></div></div>
-<div class="split">
-<div><h3>第一轮怎么验证</h3>
-<p>建议邀请 12 位正在准备首次实习的大学生，兼顾不同专业和资源条件。体验前请他们写下一个困惑，一周后自愿回访，核对实际尝试及想法的变化。</p>
-<p>以下为建议的试点门槛，尚无实测数据。</p>
-<ul><li>至少 9 人能独立完成一项体验并留下作品。</li><li>至少 8 人能用具体经历解释偏好或顾虑。</li><li>至少 6 人在一周内尝试了自己选的下一步。</li></ul></div>
-<div><h3>什么时候扩大范围</h3>
-<p><b>先看有没有帮助</b>　把没能完成、改变方向和找不到资源的学生也纳入复盘。若多数人只收藏计划，先缩小行动难度，再复测。</p>
-<p><b>尊重个人选择</b>　试点需自愿参与，可随时退出。反馈只保留匿名摘要，不读取个人行动记录。生涯树与简历教练独立运行。</p>
-<p><b>按阶段推进</b>　先重复验证大学生版，再单独调研更早学段的选择空间、学校支持和隐私需求，重新设计适龄任务。</p>
-</div></div>
-</section>
-<footer>生涯树　CareerTree <span>大学生版 · V0.2</span><a href="#intro">回到顶部 ↑</a></footer>
-</div></main>
+<footer>生涯树　CareerTree <span>大学生版 · V1.0</span><a href="#stats">数据与来源 ↗</a></footer>
+</main>
 <dialog aria-label="探索任务"><button id="close" aria-label="关闭">×</button><div id="demo"></div></dialog>
+<script src="data.js"></script>
 <script src="plan.js"></script>
+<script src="pilot.js"></script>
 </body></html>

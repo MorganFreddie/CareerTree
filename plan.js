@@ -36,7 +36,7 @@ const paths=[
 ]
 const $=s=>document.querySelector(s)
 const dialog=$('dialog'), key='careertree.college.v2'
-let stage=0,choice=0,records=[],draft='',reflection='',customAction='',preference=1
+let stage=0,choice=0,records=[],draft='',reflection='',customAction='',preference=1,job=null
 try{
  const data=JSON.parse(localStorage.getItem(key))
  if(Array.isArray(data))records=data
@@ -48,7 +48,7 @@ function showStage(i){
  stage=i
  document.querySelectorAll('[data-stage]').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
  $('#example').innerHTML=card(paths[i])
- $('.try').onclick=()=>{choose();dialog.showModal()}
+ $('.try').onclick=()=>{job=null;choose();dialog.showModal()}
 }
 document.querySelectorAll('[data-stage]').forEach((btn,i)=>btn.onclick=()=>showStage(i))
 showStage(0)
@@ -57,14 +57,17 @@ function choose(){
  const d=paths[stage]
  demo.innerHTML='<small>01　/　选择任务</small><h3>'+d.task+'</h3><p>'+d.brief+'</p>'+d.tasks.map(([name,role],i)=>'<button class="answer" data-pick="'+i+'">'+name+'<small>'+role+' ↗</small></button>').join('')
 }
+function taskInfo(){
+ return job?[job.title,job.company,job.task,job.check,job.next]:paths[stage].tasks[choice]
+}
 function work(){
- const [name,role,instruction,check]=paths[stage].tasks[choice]
+ const [name,role,instruction,check]=taskInfo()
  demo.innerHTML=`<small>02　/　${role}</small><h3>${name}</h3><p>${instruction}</p>
  <form><label>我的作品或观察<textarea name="work" required maxlength="1500" placeholder="在这里完成练习，或写下线下尝试的记录。"></textarea></label>
  <details><summary>查看自检提示</summary><p>${check}</p></details>
  <div class="row"><button type="button" id="switch">换个任务</button><button class="green">下一步 →</button></div></form>`
  $('textarea').value=draft
- $('#switch').onclick=choose
+ $('#switch').onclick=job?()=>{dialog.close();location.hash='jobs'}:choose
  $('#demo form').onsubmit=e=>{
   e.preventDefault()
   draft=$('textarea').value.trim()
@@ -75,7 +78,7 @@ function work(){
 const opinions=['想继续','还不确定','想换方向']
 function reflect(){
  const tasks=paths[stage].tasks,other=tasks[(choice+1)%tasks.length]
- const suggestions=[tasks[choice][4],'找一位了解这个方向的人，问问他最经常重复的任务是什么。','试做“'+other[0]+'”，比较两次体验中更愿意重复的部分。']
+ const suggestions=[taskInfo()[4],'找一位了解这个方向的人，问问他最经常重复的任务是什么。',job?'在岗位库选另一份样本，比较两次体验里更想重复的环节。':'试做“'+other[0]+'”，比较两次体验中更愿意重复的部分。']
  demo.innerHTML=`<small>03　/　回顾与行动</small><h3>还想再做一次吗？</h3>
  <form><div class="answers">${opinions.map((s,i)=>'<button type="button" class="answer" data-feel="'+i+'">'+s+'</button>').join('')}</div>
  <label>哪个环节让你产生了这个想法？<textarea name="why" maxlength="400" placeholder="比如，我喜欢整理数据，但不太喜欢写分析报告。"></textarea></label>
@@ -96,9 +99,9 @@ function reflect(){
  form.onsubmit=e=>{
   e.preventDefault()
   if(!action.value.trim()){action.value='';action.reportValidity();return}
-  const [task,role]=tasks[choice]
-  records.unshift({task,role,draft,opinion:opinions[preference],why:why.value.trim(),action:action.value.trim(),date:new Date().toLocaleDateString('zh-CN'),done:false})
-  dialog.close();save();$('#log').scrollIntoView()
+  const [task,role]=taskInfo()
+  records.unshift({task,role,source:job?.id,draft,opinion:opinions[preference],why:why.value.trim(),action:action.value.trim(),date:new Date().toLocaleDateString('zh-CN'),done:false})
+  dialog.close();save();location.hash='log'
  }
 }
 demo.addEventListener('click',e=>{
@@ -123,6 +126,14 @@ function renderLog(){
   entry.querySelector('small').textContent=[r.date,r.role,r.opinion].join('　·　')
   entry.querySelector('h3').textContent=(r.done?'已完成　':'待尝试　')+r.action
   entry.querySelector('p').textContent=[r.task,r.draft,r.why].filter(Boolean).join('\n')
+  const ref=listings.find(j=>j.id===r.source)
+  if(ref){
+   const link=document.createElement('button')
+   link.className='outline'
+   link.textContent='回看岗位 ↗'
+   link.onclick=()=>details(ref)
+   entry.querySelector('.row').insertBefore(link,entry.querySelector('.delete'))
+  }
   const done=entry.querySelector('.outline')
   done.textContent=r.done?'撤回完成':'标记已完成'
   done.onclick=()=>{r.done=!r.done;save()}
@@ -132,11 +143,9 @@ function renderLog(){
 }
 renderLog()
 $('#download').onclick=()=>{
- const data=records.map(r=>[r.date,r.role,r.task,r.draft,r.opinion,r.why,(r.done?'已完成　':'待尝试　')+r.action].filter(Boolean).join('\n')).join('\n\n')
+ const data=records.map(r=>[r.date,r.role,r.task,r.source?sourceURL(r.source):'',r.draft,r.opinion,r.why,(r.done?'已完成　':'待尝试　')+r.action].filter(Boolean).join('\n')).join('\n\n')
  const a=document.createElement('a')
  a.download='生涯树-大学探索记录.txt'
  a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/plain;charset=utf-8'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-window.addEventListener('beforeprint',()=>{$('#example').innerHTML=paths.map(card).join('')})
-window.addEventListener('afterprint',()=>showStage(stage))
