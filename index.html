@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生涯树 CareerTree · 项目计划</title>
+<link rel="stylesheet" href="plan.css">
+</head>
+<body>
+<header>
+<div class="width bar">
+<a class="brand" href="#intro"><svg width="38" height="40" viewBox="0 0 40 42" fill="none" aria-hidden="true"><path d="M20 38V24C4 26 1 12 1 8c14-1 18 4 19 12C20 9 27 2 39 2c0 15-7 21-16 22v14" fill="#227a52"/><path d="M21 28Q14 17 8 14M22 22Q29 13 33 9" stroke="#f8f8f0" stroke-width="1.6"/><circle cx="14" cy="4" r="3" fill="#e99c36"/></svg>生涯树 <span>CareerTree</span></a>
+<nav><a href="#intro">项目概览</a><a href="#paths">分龄探索</a><a href="#road">开发路线</a><a href="#pilot">试点计划</a></nav>
+<button class="outline" onclick="window.print()">打印计划 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+</div>
+</header>
+<main id="intro">
+<div class="width">
+<section class="hero">
+<div class="eyebrow"><i></i>项目计划　/　V0.1</div>
+<h1>未来有很多种，<br>先试一小步。</h1>
+<p>给初中生、高中生和大学生的生涯探索平台。<br>用一次小任务，帮学生发现自己喜欢做什么。</p>
+<div class="actions"><a class="green" href="#paths">体验探索任务 <span>↗</span></a><a href="#road">查看开发路线 <span>↓</span></a></div>
+</section>
+<section id="paths">
+<div class="heading"><div><div class="eyebrow">01　/　学生体验</div><h2>不同阶段，不同的第一步</h2></div>
+<div class="tabs" role="group" aria-label="选择学段"><button data-stage="0">初中生</button><button data-stage="1">高中生</button><button data-stage="2">大学生</button></div></div>
+<div id="example"></div>
+<p class="note">本页是产品计划与交互样例。所有回答仅供本次体验，刷新即清除，不收集学生身份信息。</p>
+</section>
+<section id="road">
+<div class="heading"><div><div class="eyebrow">02　/　项目范围</div><h2>从一次尝试，到一棵成长树</h2></div><p>建议排期共 8 周，待试点团队确认</p></div>
+<div class="timeline">
+<article><small>当前　·　V0.1</small><h3>明确探索问题</h3><p>用本页展示三种学段的体验路径。请学生与老师分别试用，找出看不懂或无法独立完成的步骤。</p><b>评审要点</b><p>学生能否说明任务目的，并独立选出下一步？</p></article>
+<article><small>第 1–2 周　·　V0.2</small><h3>建立职业地图</h3><p>内容团队访谈从业者，整理 6 类职业的日常任务、困难和学习路径。教师复核语言和任务难度。</p><b>交付与验收</b><p>每类职业有信息来源、核对日期和一份低成本体验任务。</p></article>
+<article><small>第 3–5 周　·　V0.3</small><h3>记录探索过程</h3><p>设计与开发团队串起选任务、完成作品、写下感受、选择下一步。建立可修改的本地成长档案。</p><b>交付与验收</b><p>三类学生均能完成一次探索，在手机上回看、导出和删除自己的记录。</p></article>
+<article><small>第 6–8 周　·　V1.0</small><h3>开展小范围试点</h3><p>邀请三个学段的学生试用。把不同尝试画成成长树，允许学生回退、更换方向或暂时停下。</p><b>交付与验收</b><p>产出分学段的反馈报告，逐项决定保留、修改或暂停的功能。</p></article>
+</div>
+</section>
+<section id="pilot">
+<div class="heading"><div><div class="eyebrow">03　/　试点计划</div><h2>学生能说出下一步吗？</h2></div></div>
+<div class="split">
+<div><h3>建议招募与验证方式</h3>
+<p>每个学段邀请 6 名学生，兼顾有目标和暂时迷茫的同学。先记录他们想了解什么，再观察一次独立体验，一周后回访是否真的尝试过下一步。</p>
+<p>以下为小规模试点的建议门槛，尚无实测数据。按学段分别看结果，未达到时先调整题目和任务难度。</p>
+<ul><li>至少 5 / 6 人能独立完成一项体验。</li><li>至少 4 / 6 人能举例说出喜欢或不喜欢的具体环节。</li><li>至少 3 / 6 人在一周内尝试了自选的下一步。</li></ul></div>
+<div><h3>需要守住的边界</h3>
+<p><b>保护学生隐私</b>　未成年人试点先与学校、监护人和学生确认参与意愿和授权，参与者可随时退出。使用虚构材料，反馈只记录匿名结果。</p>
+<p><b>允许改变方向</b>　不输出职业适配分、升学结论或同龄排名。若学生把建议理解成对自己的定论，暂停相应建议并修改表达。</p>
+<p><b>聚焦生涯探索</b>　首版不做招聘、简历编写或自动投递。简历教练独立开发，两边不共享个人档案。</p>
+</div></div>
+</section>
+<footer>生涯树　CareerTree <span>项目计划 · V0.1</span><a href="#intro">回到顶部 ↑</a></footer>
+</div></main>
+<dialog><button id="close" aria-label="关闭">×</button><div id="demo"></div></dialog>
+<script src="plan.js"></script>
+</body></html>
