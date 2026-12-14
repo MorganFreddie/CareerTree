@@ -20,6 +20,7 @@ function route(){
  for(const el of all('main>section'))el.hidden=el.id!==target
  for(const a of all('nav a'))a.classList.toggle('active',a.hash==='#'+target)
  if(dialog.open)dialog.close()
+ if(typeof renderLog==='function')renderLog()
  if(hash==='jobs')$('#jobs').scrollIntoView({behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
 }
@@ -92,7 +93,7 @@ function details(j){
  <p class="fine">${original(j)}　国家大学生就业服务平台<br>2026.12.14 整理，可能已下线。投递前请另查当期公告。</p>
  <div class="practice"><b>原创练习　·　约 15 分钟</b><p>${j.task}</p></div>
  <button id="practice" class="green">开始试做 →</button>`)
- $('#practice').onclick=()=>{job=j;draft='';reflection='';customAction='';preference=1;work();dialog.scrollTop=0}
+ $('#practice').onclick=()=>{job=j;begin()}
 }
 $('#compare').onclick=()=>{
  const rows=[['title','岗位'],['company','招聘主体'],['owner','企业性质'],['industry','行业'],['people','平台人数'],['type','类型'],['city','地点'],['degree','学历'],['skills','技能线索'],['summary','核实要点'],['task','试做内容']]
@@ -111,7 +112,7 @@ $('#industry').onchange=plot
 $('#year').onchange=plot
 const fbKey='careerTree-pilot-v1'
 $('#feedback').onclick=()=>{
- show(`<small>V1.0　/　试用反馈</small><h3>什么地方让你停住了？</h3>
+ show(`<small>V1.1　/　试用反馈</small><h3>什么地方让你停住了？</h3>
  <p>试试搜索“前端”，对比两份样本，核对招聘原文，再试做一题。请记录最难做决定的那一步。</p>
  <label>完成情况<select id="progress"><option>尚未开始</option><option>完成筛选</option><option>完成对比</option><option>查看原文</option><option>已保存一次行动</option><option>一周后已尝试</option></select></label>
  <label>发现与建议<textarea id="comments" maxlength="3000" placeholder="哪条信息有帮助？还缺什么依据？"></textarea></label>
@@ -134,7 +135,7 @@ $('#feedback').onclick=()=>{
  $('#exportFb').onclick=()=>{
   const a=document.createElement('a')
   a.download='生涯树-试用反馈.txt'
-  a.href=URL.createObjectURL(new Blob(['\ufeff生涯树 V1.0\n',progress.value,'\n',comments.value],{type:'text/plain;charset=utf-8'}))
+  a.href=URL.createObjectURL(new Blob(['\ufeff生涯树 V1.1\n',progress.value,'\n',comments.value],{type:'text/plain;charset=utf-8'}))
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }
 }

@@ -1,8 +1,16 @@
-# 生涯树 · 大学生职业探索 V1.0 试用版
+# 生涯树 · 大学生职业探索 V1.1 试用版
 
 [打开 GitHub Pages](https://morganfreddie.github.io/CareerTree/) · `pilot/v1-university`
 
 ![大学生岗位探索](preview.png)
+
+## 七天复盘和练习依据
+
+方向体验提供九道自编情境题。点击选项后会看到解释，可修改自己的答案。任务下方可展开「为什么这样问」，查看 O*NET、大学职业中心等资料的实际用途。题目没有经过信效度验证，不用于职业匹配评分。
+
+- 复盘顺序参考[爱丁堡大学反思工具](https://reflection.ed.ac.uk/reflectors-toolkit/reflecting-on-experience/what-so-what-now-what)。七天是产品设定，以当地日历日期计算。到期打开网站会显示提醒，也可以提前复盘。日历文件需要自行导入，提醒时间取决于日历设置。
+- 信息设计练习参考[五秒测试](https://help.lyssna.com/en/articles/4952945-five-second-test-sections)，在「我的行动」里可以把指示牌短暂展示给他人，再请对方复述。单次回忆仅提供改版线索。
+- 旧行动记录沿用原浏览器本地存储。复盘后可再试一周、转向其他任务或结束。下载记录包含复盘结果。
 
 ## 第一次体验
 
@@ -22,6 +30,6 @@
 
 ## 部署与隐私
 
-静态站点，无需构建。保留 index.html、paths.png、plan.css、data.js、plan.js、pilot.js 和 .nojekyll。首页插画由图像生成工具创作。Pages 从上述分支根目录发布，原规划与 V0.2 分支独立保留。
+静态站点，无需构建。保留 index.html、paths.png、plan.css、data.js、questions.js、plan.js、pilot.js、review.js、review.css 和 .nojekyll。首页插画由图像生成工具创作。Pages 从上述分支根目录发布，原规划与 V0.2 分支独立保留。
 
 页面使用 noindex，持有网址的人均能访问。应用不上传回答，不使用第三方统计。GitHub 作为托管方仍可接收普通访问请求。行动和反馈保存在当前浏览器的 localStorage 中，不跨设备同步。共享设备上请删除个人记录并清除反馈，避免保存敏感信息。导出的记录为文本，只供留档。

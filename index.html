@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>生涯树 CareerTree · 大学生职业探索</title>
-<link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="plan.css?v=11">
+<link rel="stylesheet" href="review.css?v=11">
 </head>
 <body>
 <header>
@@ -16,9 +17,10 @@
 <button class="outline" id="feedback">试用反馈 ↗</button></div>
 </header>
 <main class="width">
+<aside id="reminder" hidden></aside>
 <section id="home">
 <section class="hero">
-<div class="eyebrow"><i></i>大学生职业探索　/　V1.0 试用版</div>
+<div class="eyebrow"><i></i>大学生职业探索　/　V1.1 试用版</div>
 <h1>第一份实习，<br>从哪里开始？</h1>
 <p>读一份真实的岗位说明，试做一项工作。<br>用自己的体验，判断下一步想往哪里走。</p>
 <div class="actions"><a class="green" href="#jobs">探索岗位 <span>↓</span></a><a href="#paths">还没方向？试一试 <span>↗</span></a></div>
@@ -36,15 +38,17 @@
 <div class="heading"><div><div class="eyebrow">选一个当下的困惑</div><h2>你现在卡在哪一步？</h2></div>
 <div class="tabs" role="group" aria-label="选择当前困惑"><button data-stage="0">还没方向</button><button data-stage="1">在选实习</button><button data-stage="2">面临去向选择</button></div></div>
 <div id="example"></div>
-<p class="note">不限制专业和年级。练习采用虚构材料，不会给出职业匹配分或替你决定去向。</p>
+<p class="note">每题可点选、看解释、改答案。这是自编体验练习，不是标准化职业测验。<a href="#stats">查看练习依据 ↗</a></p>
 </section>
 <section id="log">
-<div class="heading"><div><div class="eyebrow">我的行动</div><h2>这周，去验证一个想法</h2></div><button class="outline" id="download">导出记录 ↓</button></div>
+<div class="heading"><div><div class="eyebrow">我的行动</div><h2>这周，你试得怎么样？</h2></div><button class="outline" id="download">导出记录 ↓</button></div>
+<p class="note intro">保存满 7 天后，打开网站就能看到复盘提醒。想提前试试，点「现在复盘」。关闭网页后不会推送消息，可下载日历文件自行导入。</p>
 <div id="records" aria-live="polite"></div>
 <p class="note" id="privacy">确认保存的记录仅保存在当前浏览器，可单条删除。请勿填写姓名、学号或他人的隐私信息。导出为文本仅供留档，换设备无法自动同步。</p>
 </section>
 
 <section id="stats">
+<div id="methods" class="panel sources"></div>
 <div class="eyebrow">数据与来源　/　2026.12.14 整理</div><h2>读懂岗位背后的数据</h2>
 <div class="panel"><h3>城镇单位就业人员年平均工资</h3>
 <p>国家统计局 · 全国分行业 · 元 / 年　<a href="https://www.stats.gov.cn/sj/zxfbhjd/202605/t20260515_1963707.html" target="_blank" rel="noopener">查看表 2 和表 5 ↗</a></p>
@@ -60,10 +64,12 @@
 <p><b>企业性质</b>　以招聘页性质和公告正文为依据，用<a href="https://wap.sasac.gov.cn/n2588045/n27271785/n27271792/c14159097/content.html" target="_blank" rel="noopener">国务院国资委央企名录 ↗</a> 辅助核对集团。央企体系含集团下属单位，签约主体需另查。地方国企按省市归属整理，未披露的信息标为待核。更多国企信息可查<a href="https://www.iguopin.com/" target="_blank" rel="noopener">国聘 ↗</a>。</p>
 <p><b>业务与规模</b>　互联网仅包含平台标为互联网或电子商务的样本，计算机软件等其他行业归入非互联网。大、中、小厂是本站按平台人数划分的筛选标签，分别为 1000 人及以上、100 至 999 人、1 至 99 人。人数可能仅指发布单位，与集团总人数不同。正式统计另见<a href="https://www.stats.gov.cn/xxgk/tjbz/gjtjbz/202008/t20200811_1782335.html" target="_blank" rel="noopener">国家统计局企业划型办法 ↗</a>。</p></div>
 </section>
-<footer>生涯树　CareerTree <span>大学生版 · V1.0</span><a href="#stats">数据与来源 ↗</a></footer>
+<footer>生涯树　CareerTree <span>大学生版 · V1.1</span><a href="#stats">数据与来源 ↗</a></footer>
 </main>
 <dialog aria-label="探索任务"><button id="close" aria-label="关闭">×</button><div id="demo"></div></dialog>
 <script src="data.js"></script>
-<script src="plan.js"></script>
-<script src="pilot.js"></script>
+<script src="questions.js?v=11"></script>
+<script src="plan.js?v=11"></script>
+<script src="pilot.js?v=11"></script>
+<script src="review.js?v=11"></script>
 </body></html>
